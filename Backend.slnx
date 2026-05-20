@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Backend/Backend.csproj" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>

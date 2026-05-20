@@ -1,0 +1,40 @@
+services:
+  backend:
+    image: ${DOCKER_REGISTRY-}backend
+    build:
+      context: .
+      dockerfile: Backend/Dockerfile
+    depends_on:
+      - mssql
+      - ollama
+    # ports:
+    #   - "4999:8080"
+    #   - "5000:8081"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Database=testDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;"
+      OLLAMA_BASE_URL: "http://ollama:11434"
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "YourStrong!Passw0rd"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  ollama_data:

@@ -1,0 +1,71 @@
+:root{
+    --bg-color: hsl(0, 0%, 0%);
+    --card-color: hsl(from var(--bg-color) h calc(s + 0) calc(l + 20));
+
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+}
+
+*,*::before,*::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--bg-color);
+}
+
+
+.container{
+    display: flex;
+    flex-direction: column;
+    width: 600px;
+    height: 300px;
+    border: 1px solid white;
+    left:50%;
+    top: 50%;
+    position: relative;
+    translate: -50% 50%;
+    /* padding: 8px; */
+    background-color: hsl(0,0%, 10%);
+}
+
+form{
+    display: flex;
+    height: 1.5lh;
+    gap: 8px;
+    margin: 8px;
+}
+button{
+    width: 80px;
+    border-radius: 20px;
+    outline: none;
+    border: none;
+}
+label{
+    flex:1;
+}
+input{
+    border-radius: 20px;
+    padding: 5px;
+    outline: none;
+    border: none;
+    width: 100%;
+}
+p{
+    flex:1;
+    padding: 8px;
+}
+
+
+.spinner{
+    width: 50px;
+    height: 50px;
+    left:50%;
+    top: 50%;
+    position: absolute;
+    translate: -50% -50%;
+    z-index: 100;
+
+}
