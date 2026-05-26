@@ -4,7 +4,7 @@ using Backend.Services;
 using Dapper;
 namespace Backend.Repository;
 
-public class EmployeeRepository
+public class EmployeeRepository : IEmployeeRepository
 {
     private readonly IDbConnection _dbConnection;
     private readonly ILogger<EmployeeRepository> _logger;
@@ -27,17 +27,26 @@ public class EmployeeRepository
         return await _dbConnection.QueryFirstOrDefaultAsync<Employee>(sql, new { Id = id });
     }
 
+
+    public async Task<Employee?> GetEmployeeByEmailAsync(string email)
+    {
+        const string sql = "SELECT * FROM Employees WHERE EMAIL = @Email";
+        return await _dbConnection.QueryFirstOrDefaultAsync(sql, new { Email = email });
+    }
+
     public async Task<bool> CreateEmployee(Employee employee)
     {
 
+        if (string.IsNullOrWhiteSpace(employee.FirstName) ||
+            string.IsNullOrWhiteSpace(employee.LastName) ||
+            string.IsNullOrWhiteSpace(employee.Email))
+            return false;
 
-        _logger.LogInformation("Attempting to create {employee}", employee);
         const string sql = @"
         INSERT INTO Employees (FirstName, LastName, Email) 
         VALUES (@FirstName, @LastName, @Email)";
 
         var success = await _dbConnection.ExecuteAsync(sql, employee);
-        _logger.LogInformation("CreateEmployee: {success}", success);
         return success > 0;
     }
 
@@ -61,11 +70,6 @@ END";
 
         var result = await _dbConnection.ExecuteAsync(sql);
         _logger.LogInformation("EnsureCreatedAsync::{result}", result);
-    }
-
-    public async Task<int> ExecuteAsync(string sql)
-    {
-        return await _dbConnection.ExecuteAsync(sql);
     }
 
 }
